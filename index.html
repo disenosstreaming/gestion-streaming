@@ -4,16 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Gestor Streaming - Disenos Streaming</title>
-<script>
-  // Redireccion automatica a version movil
-  (function() {
-    var isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent)
-      || (window.innerWidth <= 768 && 'ontouchstart' in window);
-    if (isMobile) {
-      window.location.replace('https://disenosstreaming.com/gestor-mobile.html');
-    }
-  })();
-</script>
 <script>window.FIREBASE_APPCHECK_SITE_KEY=window.FIREBASE_APPCHECK_SITE_KEY||'';</script>
 <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <script>
@@ -9128,5 +9118,418 @@ window.addEventListener('load', () => {
 });
 </script>
 </div><!-- /appRoot -->
+<!-- ===== Venta rapida movil ===== -->
+<style>
+#qsApp,#qsApp *{box-sizing:border-box}
+#qsApp{position:fixed;inset:0;z-index:99990;background:#060b14;color:#f0f4ff;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+#qsApp[hidden],#qsApp [hidden]{display:none!important}
+html.qs-on,html.qs-on body{overflow:hidden!important}
+#qsApp button{font:inherit;cursor:pointer}
+#qsApp label{margin:0;padding:0;font-size:inherit;font-weight:inherit;color:inherit;text-transform:none;letter-spacing:normal;grid-column:auto}
+#qsApp label.qs-search{display:flex!important;flex-direction:row!important}
+#qsApp label.qs-field{display:flex!important;flex-direction:column!important}
+#qsApp .qs-list{flex:1;display:flex;flex-direction:column;min-height:0}
+#qsApp .qs-top{padding:calc(18px + env(safe-area-inset-top)) 18px 10px;display:flex;flex-direction:column;gap:12px}
+#qsApp .qs-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#qsApp .qs-kicker{font-size:13px;color:#8a9cc0;font-weight:600}
+#qsApp h1{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em}
+#qsApp .qs-badge{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(124,109,255,.16);color:#c9c2ff;font-size:13px;font-weight:700;white-space:nowrap}
+#qsApp .qs-search{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:14px;background:#0e1626;border:1px solid rgba(255,255,255,.08)}
+#qsApp .qs-search input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#f0f4ff;font:inherit;font-size:16px}
+#qsApp .qs-chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:0 18px 2px;scrollbar-width:none}
+#qsApp .qs-chips::-webkit-scrollbar{display:none}
+#qsApp .qs-chip{flex:none;height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:#0e1626;color:#c8d4f0;font-size:14px;font-weight:600}
+#qsApp .qs-chip.on{background:#7c6dff;border-color:#7c6dff;color:#fff;font-weight:700}
+#qsApp .qs-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+#qsApp .qs-label{font-size:12px;font-weight:700;color:#8a9cc0;text-transform:uppercase;letter-spacing:.08em}
+#qsApp .qs-card{padding:15px;border-radius:20px;background:#0e1626;border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:13px}
+#qsApp .qs-acc{display:flex;align-items:center;gap:12px}
+#qsApp .qs-logo{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:#7c6dff;color:#fff;font-size:18px;font-weight:800}
+#qsApp .qs-acc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#qsApp .qs-email{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qsApp .qs-sub{font-size:13px;color:#8a9cc0}
+#qsApp .qs-tag{flex:none;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:800}
+#qsApp .qs-tag.ok{background:rgba(34,197,94,.14);color:#6ee7a0}
+#qsApp .qs-tag.warn{background:rgba(245,158,11,.16);color:#fcd34d}
+#qsApp .qs-dots{display:flex;gap:6px;flex:1;min-width:0}
+#qsApp .qs-dot{flex:1;min-width:0;max-width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700;background:#1a2338;color:#5a6f94}
+#qsApp .qs-dot.free{background:rgba(124,109,255,.18);color:#c9c2ff;box-shadow:inset 0 0 0 1.5px #7c6dff;font-weight:800}
+#qsApp .qs-sellbtn{flex:none;height:44px;padding:0 15px;border:0;border-radius:14px;background:#7c6dff;color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+#qsApp .qs-link{align-self:center;padding:12px;border:0;background:none;color:#b9b0ff;font-size:13px;font-weight:600}
+#qsApp .qs-empty{padding:40px 10px;text-align:center;color:#8a9cc0;font-size:15px;line-height:1.5}
+#qsApp .qs-sheetwrap{position:absolute;inset:0;background:rgba(2,4,9,.72);display:flex;flex-direction:column;justify-content:flex-end}
+#qsApp .qs-sheet{max-height:calc(100% - 40px - env(safe-area-inset-top));overflow-y:auto;background:#0b1220;border-radius:28px 28px 0 0;border-top:1px solid rgba(255,255,255,.08);padding:10px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:15px;animation:qsUp .22s ease-out}
+@keyframes qsUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+#qsApp .qs-handle{align-self:center;width:40px;height:5px;border-radius:999px;background:#2a3550}
+#qsApp .qs-x{width:44px;height:44px;flex:none;border:0;border-radius:14px;background:#141d30;color:#c8d4f0;display:grid;place-items:center}
+#qsApp .qs-field{display:flex;flex-direction:column;gap:8px}
+#qsApp .qs-flabel{font-size:13px;font-weight:700;color:#8a9cc0;display:block}
+#qsApp .qs-flabel.split{display:flex;justify-content:space-between;gap:8px}
+#qsApp .qs-pills{display:flex;gap:8px;flex-wrap:wrap}
+#qsApp .qs-pill{flex:1;min-width:44px;height:46px;border-radius:14px;border:1px solid rgba(124,109,255,.45);background:transparent;color:#c9c2ff;font-size:15px;font-weight:700}
+#qsApp .qs-pill.on{background:#7c6dff;border-color:#7c6dff;color:#fff;font-weight:800}
+#qsApp .qs-pill:disabled{border-color:transparent;background:#121a2b;color:#46587a;text-decoration:line-through}
+#qsApp .qs-phone{display:flex;align-items:center;height:56px;border-radius:16px;background:#141d30;border:1.5px solid #7c6dff;overflow:hidden}
+#qsApp .qs-prefix{padding:0 12px 0 14px;height:100%;display:flex;align-items:center;font-weight:700;color:#c8d4f0;border-right:1px solid rgba(255,255,255,.08)}
+#qsApp .qs-phone input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#f0f4ff;font:inherit;font-size:20px;font-weight:700;padding:0 12px;letter-spacing:.02em}
+#qsApp .qs-known{font-size:13px;color:#6ee7a0;font-weight:600}
+#qsApp .qs-two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+#qsApp .qs-input{width:100%;height:48px;border-radius:14px;background:#141d30;border:1px solid rgba(255,255,255,.08);color:#f0f4ff;font:inherit;font-size:16px;padding:0 14px;outline:none}
+#qsApp .qs-input:focus,#qsApp .qs-phone:focus-within{border-color:#a99fff}
+#qsApp .qs-grid{display:grid;gap:8px}
+#qsApp .qs-opt{height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#141d30;color:#c8d4f0;font-size:14px;font-weight:700}
+#qsApp .qs-opt.on{background:#f0f4ff;border-color:#f0f4ff;color:#0b1220;font-weight:800}
+#qsApp .qs-due{color:#6ee7a0}
+#qsApp .qs-actions{display:flex;flex-direction:column;gap:6px;padding-top:4px}
+#qsApp .qs-main{height:58px;border:0;border-radius:18px;background:#22c55e;color:#04130e;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}
+#qsApp .qs-main:disabled,#qsApp .qs-ghost:disabled{opacity:.6}
+#qsApp .qs-ghost{height:42px;border:0;background:none;color:#b9b0ff;font-size:14px;font-weight:700}
+#qsApp .qs-done{position:absolute;inset:0;background:#060b14;padding:calc(64px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:22px;overflow-y:auto}
+#qsApp .qs-check{width:84px;height:84px;border-radius:999px;background:rgba(34,197,94,.14);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(34,197,94,.06);margin:0 auto}
+#qsApp .qs-center{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+#qsApp .qs-center p{margin:0;font-size:15px;color:#8a9cc0;line-height:1.5}
+#qsApp .qs-sum{padding:16px;border-radius:20px;background:#0e1626;border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:11px}
+#qsApp .qs-sum div{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+#qsApp .qs-sum span:first-child{color:#8a9cc0}
+#qsApp .qs-sum span:last-child{font-weight:700;text-align:right;overflow-wrap:anywhere}
+#qsApp .qs-bottom{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+#qsApp .qs-half{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#qsApp .qs-sec{height:50px;border:0;border-radius:16px;background:#141d30;color:#c8d4f0;font-size:14px;font-weight:700}
+#qsApp .qs-pri{height:50px;border:0;border-radius:16px;background:#7c6dff;color:#fff;font-size:14px;font-weight:800}
+#qsFab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99980;height:52px;padding:0 18px;border:0;border-radius:999px;background:#7c6dff;color:#fff;font:800 15px 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 12px 30px rgba(124,109,255,.45)}
+#qsFab[hidden]{display:none!important}
+</style>
+
+<div id="qsApp" hidden>
+  <div class="qs-list">
+    <div class="qs-top">
+      <div class="qs-row">
+        <div><div class="qs-kicker">Gestor Streaming</div><h1>Vender perfil</h1></div>
+        <div class="qs-badge" id="qsTotal">0 libres</div>
+      </div>
+      <label class="qs-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a9cc0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input id="qsSearch" type="search" placeholder="Buscar correo de la cuenta" aria-label="Buscar cuenta" autocomplete="off">
+      </label>
+      <div class="qs-chips" id="qsChips"></div>
+    </div>
+    <div class="qs-scroll">
+      <div class="qs-label">Cuentas con perfiles libres</div>
+      <div id="qsAccounts" style="display:flex;flex-direction:column;gap:12px"></div>
+      <button class="qs-link" id="qsOpenFull" type="button">Abrir versión completa del gestor</button>
+    </div>
+  </div>
+
+  <div class="qs-sheetwrap" id="qsSheetWrap" hidden>
+    <div class="qs-sheet" role="dialog" aria-modal="true" aria-labelledby="qsSheetPlatform">
+      <div class="qs-handle"></div>
+      <div class="qs-acc">
+        <div class="qs-logo" id="qsSheetLogo"></div>
+        <div class="qs-acc-main"><span style="font-size:16px;font-weight:800" id="qsSheetPlatform"></span><span class="qs-sub qs-email" id="qsSheetEmail" style="font-weight:500"></span></div>
+        <button class="qs-x" id="qsClose" type="button" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div class="qs-field"><span class="qs-flabel">Perfil</span><div class="qs-pills" id="qsProfiles"></div></div>
+      <label class="qs-field">
+        <span class="qs-flabel">WhatsApp del cliente</span>
+        <span class="qs-phone"><span class="qs-prefix" id="qsPrefix">+51</span><input id="qsPhone" type="tel" inputmode="tel" placeholder="9XX XXX XXX" autocomplete="off"></span>
+        <span class="qs-known" id="qsKnown" hidden></span>
+      </label>
+      <div class="qs-two">
+        <label class="qs-field"><span class="qs-flabel">Nombre <span style="font-weight:500">(opcional)</span></span><input class="qs-input" id="qsName" placeholder="Ej. María" autocomplete="off"></label>
+        <label class="qs-field"><span class="qs-flabel">PIN</span><input class="qs-input" id="qsPin" inputmode="numeric" placeholder="Opcional" autocomplete="off"></label>
+      </div>
+      <div class="qs-field" id="qsPriceField">
+        <span class="qs-flabel">Precio</span>
+        <div class="qs-grid" id="qsPrices" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+        <input class="qs-input" id="qsPriceOther" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Otro monto">
+      </div>
+      <div class="qs-field">
+        <span class="qs-flabel split"><span>Duración</span><span class="qs-due" id="qsDue"></span></span>
+        <div class="qs-grid" id="qsMonths" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+      </div>
+      <div class="qs-actions">
+        <button class="qs-main" id="qsSell" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg><span id="qsSellText">Vender y enviar por WhatsApp</span></button>
+        <button class="qs-ghost" id="qsSaveOnly" type="button">Solo guardar, sin WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="qs-done" id="qsDone" hidden>
+    <div class="qs-center">
+      <div class="qs-check"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></div>
+      <h1>¡Perfil vendido!</h1>
+      <p id="qsDoneText">Guardado en clientes.</p>
+    </div>
+    <div class="qs-sum" id="qsSummary"></div>
+    <div class="qs-bottom">
+      <button class="qs-main" id="qsReopenWa" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg><span>Abrir WhatsApp</span></button>
+      <div class="qs-half">
+        <button class="qs-sec" id="qsCopy" type="button">Copiar datos</button>
+        <button class="qs-pri" id="qsAgain" type="button">+ Vender otro</button>
+      </div>
+    </div>
+  </div>
+</div>
+<button id="qsFab" type="button" hidden>Venta rápida</button>
+
+<script>
+(function(){
+  var isMobile=/Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent)
+    || (window.innerWidth<=768 && ('ontouchstart' in window || navigator.maxTouchPoints>0));
+  if(!isMobile) return;
+
+  var el=function(id){ return document.getElementById(id); };
+  var app=el('qsApp'), fab=el('qsFab');
+  var qs={plat:'__all__', q:'', acc:null, profile:'', price:0, months:1, known:null, last:null, lastUrl:''};
+  var FULL_KEY='gestor_qs_full';
+  var esc=function(s){ return typeof escapeHtml==='function' ? escapeHtml(s) : String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];}); };
+  var ready=function(){ return typeof state!=='undefined' && state && Array.isArray(state.accounts); };
+  var financeOn=function(){ try{ return typeof isFinanceModeEnabled==='function' && isFinanceModeEnabled(); }catch(e){ return false; } };
+  var symbol=function(){ try{ return (typeof financeSymbol==='function' && financeSymbol()) || 'S/'; }catch(e){ return 'S/'; } };
+  var money=function(v){ var n=Number(v)||0; return n%1 ? n.toFixed(2) : String(n); };
+  var LOGO_COLORS={netflix:'#e50914',disney:'#1f4fd1',max:'#5b2bd9',hbo:'#5b2bd9',prime:'#0a8fd8',amazon:'#0a8fd8',crunchyroll:'#f47521',spotify:'#1db954',paramount:'#0064ff',youtube:'#ff0033',viki:'#0e9f8f',vix:'#f26a1b',apple:'#555b66',star:'#c2185b',pluto:'#2a2a72'};
+  var logoColor=function(p){ var t=String(p||'').toLowerCase(); for(var k in LOGO_COLORS){ if(t.indexOf(k)>=0) return LOGO_COLORS[k]; } return '#7c6dff'; };
+  var logo=function(p){ return esc(String(p||'?').trim().charAt(0).toUpperCase()||'?'); };
+  var paintLogo=function(node,p){ node.style.background=logoColor(p); node.innerHTML=logo(p); };
+
+  function showApp(on){
+    app.hidden=!on;
+    fab.hidden=on;
+    document.documentElement.classList.toggle('qs-on',on);
+    try{ on ? sessionStorage.removeItem(FULL_KEY) : sessionStorage.setItem(FULL_KEY,'1'); }catch(e){}
+    if(on) render();
+  }
+
+  function freeAccounts(){
+    return state.accounts.map(function(a){
+      var av=accountAvailability(a);
+      return {a:a, av:av, free:freeProfiles(a)};
+    }).filter(function(x){ return x.av.free>0 && x.free.length>0; });
+  }
+
+  function render(){
+    if(app.hidden) return;
+    if(!ready()){ el('qsAccounts').innerHTML='<div class="qs-empty">Cargando cuentas…</div>'; return; }
+    var list=freeAccounts();
+    var total=list.reduce(function(n,x){ return n+x.free.length; },0);
+    el('qsTotal').textContent=total+(total===1?' libre':' libres');
+
+    var groups={};
+    list.forEach(function(x){ var p=x.a.platform||'Otros'; groups[p]=(groups[p]||0)+x.free.length; });
+    var order=(typeof PLATFORM_OPTIONS!=='undefined' && PLATFORM_OPTIONS) || [];
+    var plats=Object.keys(groups).sort(function(a,b){ var ia=order.indexOf(a), ib=order.indexOf(b); return (ia<0?999:ia)-(ib<0?999:ib) || a.localeCompare(b); });
+    if(qs.plat!=='__all__' && !groups[qs.plat]) qs.plat='__all__';
+    var chips=['<button type="button" class="qs-chip'+(qs.plat==='__all__'?' on':'')+'" data-plat="__all__">Todas · '+total+'</button>'];
+    plats.forEach(function(p){ chips.push('<button type="button" class="qs-chip'+(qs.plat===p?' on':'')+'" data-plat="'+esc(p)+'">'+esc(p)+' · '+groups[p]+'</button>'); });
+    el('qsChips').innerHTML=chips.join('');
+
+    var q=qs.q.trim().toLowerCase();
+    var shown=list.filter(function(x){
+      if(qs.plat!=='__all__' && (x.a.platform||'Otros')!==qs.plat) return false;
+      if(q && [x.a.email,x.a.provider,x.a.platform].join(' ').toLowerCase().indexOf(q)<0) return false;
+      return true;
+    }).sort(function(x,y){ return x.free.length-y.free.length || String(x.a.email||'').localeCompare(String(y.a.email||'')); });
+
+    if(!shown.length){
+      el('qsAccounts').innerHTML='<div class="qs-empty">'+(list.length?'No hay cuentas que coincidan.':'No tienes perfiles libres.<br>Agrega una cuenta madre desde la versión completa.')+'</div>';
+      return;
+    }
+    var seen={};
+    el('qsAccounts').innerHTML=shown.map(function(x){
+      var a=x.a, cap=Number(a.capacity||0), freeSet={};
+      x.free.forEach(function(n){ freeSet[n]=1; });
+      var dots='';
+      for(var i=1;i<=cap && i<=8;i++) dots+='<span class="qs-dot'+(freeSet[String(i)]?' free':'')+'">'+i+'</span>';
+      var dd=typeof daysUntil==='function' ? daysUntil(a.dueDate) : null;
+      var tag='';
+      if(dd!==null && dd<0) tag='<span class="qs-tag warn">VENCIDA</span>';
+      else if(!seen[a.platform]){ tag='<span class="qs-tag ok">SUGERIDA</span>'; }
+      seen[a.platform]=1;
+      return '<div class="qs-card">'
+        +'<div class="qs-acc"><div class="qs-logo" style="background:'+logoColor(a.platform)+'">'+logo(a.platform)+'</div>'
+        +'<div class="qs-acc-main"><span class="qs-email">'+esc(a.email||a.provider||'Sin correo')+'</span>'
+        +'<span class="qs-sub">'+esc(a.platform||'')+' · '+x.free.length+' de '+cap+' libres</span></div>'+tag+'</div>'
+        +'<div class="qs-row"><div class="qs-dots">'+dots+'</div>'
+        +'<button type="button" class="qs-sellbtn" data-acc="'+esc(a.id)+'">Vender P'+esc(x.free[0])+' <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></div>'
+        +'</div>';
+    }).join('');
+  }
+
+  function priceOptions(platform){
+    var base=0, list=[];
+    try{ base=Number(platformPriceFor(platform).salePrice)||0; }catch(e){}
+    if(base>0) list.push(base);
+    [10,12,15,20,25,30].forEach(function(v){ if(list.indexOf(v)<0) list.push(v); });
+    list=list.slice(0,4).sort(function(a,b){ return a-b; });
+    return {base:base, list:list};
+  }
+
+  function dueFor(m){ return todayPlus(30*m); }
+
+  function renderSheet(){
+    var a=qs.acc; if(!a) return;
+    var free=freeProfiles(a), cap=Number(a.capacity||0), html='';
+    for(var i=1;i<=cap;i++){
+      var n=String(i), isFree=free.indexOf(n)>=0;
+      html+='<button type="button" class="qs-pill'+(qs.profile===n?' on':'')+'" data-profile="'+n+'"'+(isFree?'':' disabled aria-label="Perfil '+n+' ocupado"')+'>'+n+'</button>';
+    }
+    el('qsProfiles').innerHTML=html;
+
+    var fin=financeOn();
+    el('qsPriceField').hidden=!fin;
+    if(fin){
+      var po=priceOptions(a.platform);
+      el('qsPrices').innerHTML=po.list.map(function(v){ return '<button type="button" class="qs-opt'+(qs.price===v && !el('qsPriceOther').value?' on':'')+'" data-price="'+v+'">'+esc(symbol())+' '+money(v)+'</button>'; }).join('');
+    }
+    el('qsMonths').innerHTML=[1,2,3].map(function(m){ return '<button type="button" class="qs-opt'+(qs.months===m?' on':'')+'" data-months="'+m+'">'+(m===1?'1 mes':m+' meses')+'</button>'; }).join('');
+    el('qsDue').textContent='Vence '+(typeof fmtDateLong==='function'?fmtDateLong(dueFor(qs.months)):dueFor(qs.months));
+    var price=currentPrice();
+    el('qsSellText').textContent='Vender perfil '+(qs.profile||'?')+(fin && price?' · '+symbol()+' '+money(price):'');
+  }
+
+  function currentPrice(){
+    var other=el('qsPriceOther').value;
+    return other!=='' ? (Number(other)||0) : qs.price;
+  }
+
+  function openSheet(accId){
+    var a=state.accounts.find(function(x){ return x.id===accId; });
+    if(!a) return;
+    qs.acc=a;
+    qs.profile=freeProfiles(a)[0]||'';
+    qs.months=1;
+    var po=priceOptions(a.platform);
+    qs.price=po.base || po.list[1] || po.list[0] || 0;
+    qs.known=null;
+    el('qsPhone').value=''; el('qsName').value=''; el('qsPin').value=''; el('qsPriceOther').value='';
+    el('qsKnown').hidden=true;
+    var prefix=String((state.settings && state.settings.whatsappPrefix)||'').replace(/\D+/g,'');
+    el('qsPrefix').textContent=prefix?'+'+prefix:'+';
+    paintLogo(el('qsSheetLogo'),a.platform);
+    el('qsSheetPlatform').textContent=a.platform||'';
+    el('qsSheetEmail').textContent=a.email||a.provider||'';
+    renderSheet();
+    el('qsSheetWrap').hidden=false;
+    setTimeout(function(){ try{ el('qsPhone').focus(); }catch(e){} },250);
+  }
+  function closeSheet(){ el('qsSheetWrap').hidden=true; qs.acc=null; }
+
+  function lookupKnown(){
+    var phone=normalizePhone(el('qsPhone').value);
+    qs.known=null;
+    if(phone.length>=8){
+      var match=state.clients.find(function(c){ return c.whatsapp && normalizePhone(c.whatsapp)===phone; });
+      if(match) qs.known=match;
+    }
+    var k=el('qsKnown');
+    if(qs.known){
+      k.hidden=false;
+      k.textContent='Cliente conocido: '+(qs.known.name||'sin nombre');
+      if(!el('qsName').value.trim()) el('qsName').placeholder=qs.known.name||'Ej. María';
+    }else{ k.hidden=true; el('qsName').placeholder='Ej. María'; }
+  }
+
+  async function sell(withWa){
+    var a=qs.acc; if(!a) return;
+    var rawPhone=el('qsPhone').value.trim();
+    if(!normalizePhone(rawPhone)){ alert('Escribe el WhatsApp del cliente.'); el('qsPhone').focus(); return; }
+    if(!qs.profile){ alert('Elige un perfil libre.'); return; }
+    var fresh=state.accounts.find(function(x){ return x.id===a.id; }) || a;
+    if(freeProfiles(fresh).indexOf(qs.profile)<0){ alert('Ese perfil ya fue ocupado. Elige otro.'); renderSheet(); return; }
+
+    var win=withWa && typeof openWhatsappPendingWindow==='function' ? openWhatsappPendingWindow('Preparando WhatsApp','Estamos guardando la venta y armando el mensaje de entrega.') : null;
+    var btns=[el('qsSell'),el('qsSaveOnly')];
+    btns.forEach(function(b){ b.disabled=true; });
+    el('qsSellText').textContent='Guardando…';
+    try{
+      var fin=financeOn(), price=fin?currentPrice():0;
+      var defaults={}; try{ defaults=platformPriceFor(fresh.platform)||{}; }catch(e){}
+      var renewal=fin ? (Number(defaults.renewalPrice)||Number(defaults.salePrice)||price) : 0;
+      var now=new Date().toISOString(), id=uid();
+      var name=el('qsName').value.trim() || (qs.known && qs.known.name) || 'Cliente';
+      var data={
+        id:id, customerId:(qs.known && (qs.known.customerId||qs.known.id)) || id, name:name, whatsapp:rawPhone, accountId:fresh.id,
+        platform:fresh.platform||'', profile:qs.profile, pin:el('qsPin').value.trim(), fullAccountSale:false, activationByCode:false,
+        dueDate:dueFor(qs.months), state:'Activo', notes:'',
+        salePrice:moneyNumber(price), renewalPrice:moneyNumber(renewal),
+        lastRenewalWhatsAppNoticeDate:'', createdAt:now, updatedAt:now
+      };
+      var url=whatsappUrlForClient(data,'delivery');
+      if(!url){ if(win && !win.closed) win.close(); alert('Revisa el número de WhatsApp.'); return; }
+      var ok=await persistDoc('clients',data);
+      if(!ok){ if(win && !win.closed) win.close(); alert('No se pudo guardar la venta. Revisa tu conexión e inténtalo otra vez.'); return; }
+      state.clients.unshift(data);
+      if(typeof recordSaleIncome==='function') await recordSaleIncome(data).catch(function(err){ console.warn('No se pudo registrar venta en finanzas:',err); });
+      if(typeof touchLocalStateCache==='function') touchLocalStateCache();
+      qs.last=data; qs.lastUrl=url;
+      if(withWa) navigatePreparedWhatsapp(win,url);
+      closeSheet();
+      showDone(data, withWa);
+      try{ refreshUI(); }catch(e){ render(); }
+    }finally{
+      btns.forEach(function(b){ b.disabled=false; });
+      if(qs.acc) renderSheet();
+    }
+  }
+
+  function showDone(c, sent){
+    var acc=state.accounts.find(function(x){ return x.id===c.accountId; })||{};
+    var rows=[
+      ['Cuenta',(acc.platform||'')+' · '+(acc.email||'')],
+      ['Perfil',c.profile+(c.pin?' · PIN '+c.pin:'')],
+      ['Cliente',c.name+' · '+c.whatsapp],
+      ['Vence',typeof fmtDateLong==='function'?fmtDateLong(c.dueDate):c.dueDate]
+    ];
+    if(financeOn()) rows.push(['Cobrado',symbol()+' '+money(c.salePrice)]);
+    el('qsSummary').innerHTML=rows.map(function(r){ return '<div><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'; }).join('');
+    el('qsDoneText').textContent=sent ? 'Guardado en clientes. WhatsApp se abrió con el mensaje de entrega.' : 'Guardado en clientes. Envía los datos cuando quieras.';
+    el('qsReopenWa').querySelector('span').textContent=sent?'Abrir WhatsApp otra vez':'Enviar por WhatsApp';
+    el('qsDone').hidden=false;
+  }
+
+  // Eventos
+  el('qsChips').addEventListener('click',function(e){ var b=e.target.closest('[data-plat]'); if(!b) return; qs.plat=b.getAttribute('data-plat'); render(); });
+  el('qsSearch').addEventListener('input',function(){ qs.q=this.value; render(); });
+  el('qsAccounts').addEventListener('click',function(e){ var b=e.target.closest('[data-acc]'); if(b) openSheet(b.getAttribute('data-acc')); });
+  el('qsProfiles').addEventListener('click',function(e){ var b=e.target.closest('[data-profile]'); if(!b||b.disabled) return; qs.profile=b.getAttribute('data-profile'); renderSheet(); });
+  el('qsPrices').addEventListener('click',function(e){ var b=e.target.closest('[data-price]'); if(!b) return; qs.price=Number(b.getAttribute('data-price')); el('qsPriceOther').value=''; renderSheet(); });
+  el('qsPriceOther').addEventListener('input',renderSheet);
+  el('qsMonths').addEventListener('click',function(e){ var b=e.target.closest('[data-months]'); if(!b) return; qs.months=Number(b.getAttribute('data-months')); renderSheet(); });
+  el('qsPhone').addEventListener('input',lookupKnown);
+  el('qsClose').addEventListener('click',closeSheet);
+  el('qsSheetWrap').addEventListener('click',function(e){ if(e.target===this) closeSheet(); });
+  el('qsSell').addEventListener('click',function(){ sell(true); });
+  el('qsSaveOnly').addEventListener('click',function(){ sell(false); });
+  el('qsAgain').addEventListener('click',function(){ el('qsDone').hidden=true; render(); });
+  el('qsReopenWa').addEventListener('click',function(){
+    if(!qs.last) return;
+    var url=whatsappUrlForClient(qs.last,'delivery') || qs.lastUrl;
+    if(url) window.open(url,'_blank');
+  });
+  el('qsCopy').addEventListener('click',function(){
+    if(!qs.last) return;
+    var acc=state.accounts.find(function(x){ return x.id===qs.last.accountId; });
+    var text=typeof credentialsText==='function' ? credentialsText(qs.last,acc) : '';
+    var btn=this;
+    Promise.resolve(typeof copyTextToClipboard==='function' ? copyTextToClipboard(text) : navigator.clipboard.writeText(text))
+      .then(function(){ btn.textContent='¡Copiado!'; setTimeout(function(){ btn.textContent='Copiar datos'; },1500); })
+      .catch(function(){ alert('No se pudo copiar.'); });
+  });
+  el('qsOpenFull').addEventListener('click',function(){ showApp(false); });
+  fab.addEventListener('click',function(){ showApp(true); });
+
+  // Volver a dibujar cuando la app actualiza sus datos
+  if(typeof refreshUI==='function'){
+    var originalRefresh=refreshUI;
+    refreshUI=function(){ var r=originalRefresh.apply(this,arguments); try{ render(); }catch(e){ console.warn('Venta rapida:',e); } return r; };
+  }
+
+  var full=false; try{ full=sessionStorage.getItem(FULL_KEY)==='1'; }catch(e){}
+  showApp(!full);
+  var tries=0, wait=setInterval(function(){ tries++; if(ready() || tries>40){ clearInterval(wait); render(); } },250);
+})();
+</script>
+<!-- ===== Fin venta rapida movil ===== -->
+
 </body>
 </html>
